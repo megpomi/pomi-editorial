@@ -13,37 +13,97 @@ const parseDayKey = (value) => {
   return new Date(year, month - 1, day);
 };
 
+const daysBetween = (from, to) =>
+  Math.round((parseDayKey(to) - parseDayKey(from)) / DAY);
+
+// Two starts closer together than this belong to one period, the same boundary
+// the cycle averages use.
+const CYCLE_GAP = 10;
+
 // yyyy-MM-dd keys of the days assumed to be period days right now.
 export function getAssumedPeriodDays(logs, skipped = [], today = new Date()) {
   if (!logs?.length) return [];
 
-  const { sorted, avgPeriod } = computeCycleStats(logs);
-  const latest = sorted[sorted.length - 1];
-  const start = parseDayKey(toDayKey(latest.start_date));
-  const runEnd = parseDayKey(toDayKey(latest.end_date || latest.start_date));
+  const { sorted } = computeCycleStats(logs);
+
+  // The run that opened the current period. Extending a period can leave a
+  // second run beside it, so the assumed days follow the first of those runs
+  // rather than jumping to the newest one — the days already assumed stay.
+  let opening = sorted[sorted.length - 1];
+  for (let i = sorted.length - 2; i >= 0; i -= 1) {
+    const gap = daysBetween(
+      toDayKey(sorted[i].start_date),
+      toDayKey(opening.start_date)
+    );
+    if (gap > CYCLE_GAP) break;
+    opening = sorted[i];
+  }
+
+  // The average comes from the periods already behind the user: the period
+  // running now is still being marked, so counting it would shorten it.
+  const pastLengths = sorted
+    .slice(0, sorted.indexOf(opening))
+    .filter((log) => log.end_date)
+    .map(
+      (log) =>
+        daysBetween(toDayKey(log.start_date), toDayKey(log.end_date)) + 1
+    );
+  const avgPeriod = pastLengths.length
+    ? Math.round(
+        pastLengths.reduce((total, length) => total + length, 0) /
+          pastLengths.length
+      )
+    : 5;
+
+  const start = parseDayKey(toDayKey(opening.start_date));
 
   // The last day the average period would reach.
   const assumedLast = new Date(start);
   assumedLast.setDate(assumedLast.getDate() + avgPeriod - 1);
 
+  // A day already stored is a day the user marked, so it is never assumed.
+  const logged = new Set();
+  logs.forEach((log) => {
+    const end = parseDayKey(toDayKey(log.end_date || log.start_date));
+    for (
+      let day = parseDayKey(toDayKey(log.start_date));
+      day <= end;
+      day.setDate(day.getDate() + 1)
+    ) {
+      logged.add(toDayKey(day));
+    }
+  });
+
   const cleared = new Set(skipped);
   const todayKey = toDayKey(today);
   const keys = [];
 
-  // The assumed days begin the day after the days already logged.
-  const firstAssumed = new Date(runEnd);
-  firstAssumed.setDate(firstAssumed.getDate() + 1);
-
   for (
-    let day = firstAssumed;
+    let day = new Date(start);
     day <= assumedLast && toDayKey(day) <= todayKey;
     day.setDate(day.getDate() + 1)
   ) {
     const key = toDayKey(day);
-    if (!cleared.has(key)) keys.push(key);
+    if (!logged.has(key) && !cleared.has(key)) keys.push(key);
   }
 
   return keys;
+}
+
+// The days to store when the user marks `date` as a period day: the days Pomi
+// was already assuming for this period come with it, so extending a period
+// keeps the days it had assumed instead of starting a second run beside them.
+export function periodDaysToAdd(logs, skipped = [], date) {
+  const assumed = getAssumedPeriodDays(logs, skipped).filter(
+    (key) => key < date
+  );
+  if (!assumed.length) return [date];
+
+  // Only a day that carries on from the assumed days joins them; a day chosen
+  // well after them is a period of its own.
+  if (daysBetween(assumed[assumed.length - 1], date) > 1) return [date];
+
+  return [...assumed, date];
 }
 
 // The days the user cleared, kept on their account.

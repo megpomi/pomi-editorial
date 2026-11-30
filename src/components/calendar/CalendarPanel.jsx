@@ -11,6 +11,7 @@ import { addPeriodDays, deletePeriodDays } from "@/lib/periodLogs";
 import {
   getAssumedPeriodDays,
   loadPeriodSkips,
+  periodDaysToAdd,
   setPeriodSkip,
 } from "@/lib/assumedPeriodDays";
 
@@ -196,7 +197,7 @@ export default function CalendarPanel({
       if (selectedLog) await deletePeriodDays(logs, [key]);
       else if (assumed) setSkipped(await setPeriodSkip(key, true));
       else {
-        await addPeriodDays(logs, [key]);
+        await addPeriodDays(logs, periodDaysToAdd(logs, skipped, key));
         if (skipped.includes(key)) setSkipped(await setPeriodSkip(key, false));
       }
       if (onChanged) await onChanged();

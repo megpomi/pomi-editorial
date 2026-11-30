@@ -26,7 +26,11 @@ import {
   deletePeriodDays,
   toDayKey,
 } from "@/lib/periodLogs";
-import { getAssumedPeriodDays, setPeriodSkip } from "@/lib/assumedPeriodDays";
+import {
+  getAssumedPeriodDays,
+  periodDaysToAdd,
+  setPeriodSkip,
+} from "@/lib/assumedPeriodDays";
 
 const EMPTY = {
   flow_intensity: "none",
@@ -171,7 +175,10 @@ export default function LogToday() {
     setError("");
     try {
       if (next) {
-        const updated = await addPeriodDays(periodLogs, [date]);
+        const updated = await addPeriodDays(
+          periodLogs,
+          periodDaysToAdd(periodLogs, skipped, date)
+        );
         setPeriodLogs(updated.filter(Boolean));
         if (skipped.includes(date)) setSkipped(await setPeriodSkip(date, false));
       } else if (assumed) {
