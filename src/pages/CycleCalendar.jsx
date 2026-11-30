@@ -74,7 +74,7 @@ export default function CycleCalendar() {
             className="group flex items-center justify-between gap-4 border-y border-border py-4"
           >
             <span className="flex min-w-0 items-start gap-3">
-              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-border bg-card text-primary">
+              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-border bg-background text-primary">
                 <Images className="h-4 w-4" />
               </span>
               <span className="min-w-0">
