@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Images } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import Masthead from "@/components/alm/Masthead";
 import AlmTabs from "@/components/alm/AlmTabs";
@@ -73,7 +73,11 @@ export default function CycleCalendar() {
             to="/log-period"
             className="group flex items-center justify-between gap-4 border-y border-border py-4"
           >
-            <span className="min-w-0">
+            <span className="flex min-w-0 items-start gap-3">
+              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-border bg-card text-primary">
+                <Images className="h-4 w-4" />
+              </span>
+              <span className="min-w-0">
               <Eyebrow>Log historical periods</Eyebrow>
               <span className="mt-1.5 block font-heading text-[16.5px] leading-snug">
                 Click here to build your history
@@ -81,6 +85,7 @@ export default function CycleCalendar() {
               <span className="mt-1 block text-[12.5px] leading-relaxed text-muted-foreground">
                 Select several days at once, or import screenshots from another
                 app.
+              </span>
               </span>
             </span>
             <ChevronRight className="h-4 w-4 shrink-0 text-primary transition-transform duration-200 group-hover:translate-x-0.5" />
