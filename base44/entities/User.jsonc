@@ -65,6 +65,14 @@
       "type": "boolean",
       "description": "Whether the user wants push notifications on their phone.",
       "default": false
+    },
+    "period_skips": {
+      "type": "array",
+      "description": "yyyy-MM-dd days the user cleared from the period days Pomi assumes after a period start, so the assumption never returns on its own.",
+      "items": {
+        "type": "string"
+      },
+      "default": []
     }
   },
   "required": [

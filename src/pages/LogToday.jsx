@@ -26,6 +26,7 @@ import {
   deletePeriodDays,
   toDayKey,
 } from "@/lib/periodLogs";
+import { getAssumedPeriodDays, setPeriodSkip } from "@/lib/assumedPeriodDays";
 
 const EMPTY = {
   flow_intensity: "none",
@@ -61,6 +62,7 @@ export default function LogToday() {
   const [form, setForm] = useState(EMPTY);
   const [entryId, setEntryId] = useState(null);
   const [periodLogs, setPeriodLogs] = useState([]);
+  const [skipped, setSkipped] = useState([]);
   const [periodBusy, setPeriodBusy] = useState(false);
   const [loading, setLoading] = useState(true);
   const [tracking, setTracking] = useState(null);
@@ -139,7 +141,11 @@ export default function LogToday() {
     let active = true;
     base44.auth
       .me()
-      .then((user) => active && setTracking(user?.tracking_focus || []))
+      .then((user) => {
+        if (!active) return;
+        setTracking(user?.tracking_focus || []);
+        setSkipped(user?.period_skips || []);
+      })
       .catch(() => active && setTracking([]));
     return () => {
       active = false;
@@ -148,22 +154,35 @@ export default function LogToday() {
 
   const set = (patch) => setForm((current) => ({ ...current, ...patch }));
 
-  const isPeriodDay = periodLogs.some((log) => {
-    const start = toDayKey(log.start_date);
-    const end = toDayKey(log.end_date || log.start_date);
-    return date >= start && date <= end;
-  });
+  // A day after a period start is assumed to be a period day until the average
+  // period length runs out, unless the user cleared it.
+  const assumed = getAssumedPeriodDays(periodLogs, skipped).includes(date);
+
+  const isPeriodDay =
+    periodLogs.some((log) => {
+      const start = toDayKey(log.start_date);
+      const end = toDayKey(log.end_date || log.start_date);
+      return date >= start && date <= end;
+    }) || assumed;
 
   const togglePeriod = async (next) => {
     if (periodBusy) return;
     setPeriodBusy(true);
     setError("");
     try {
-      const updated = next
-        ? await addPeriodDays(periodLogs, [date])
-        : await deletePeriodDays(periodLogs, [date]);
-      setPeriodLogs(updated.filter(Boolean));
-      if (!next) set({ flow_intensity: "none" });
+      if (next) {
+        const updated = await addPeriodDays(periodLogs, [date]);
+        setPeriodLogs(updated.filter(Boolean));
+        if (skipped.includes(date)) setSkipped(await setPeriodSkip(date, false));
+      } else if (assumed) {
+        // An assumed day has nothing stored to remove, so it is cleared instead.
+        setSkipped(await setPeriodSkip(date, true));
+        set({ flow_intensity: "none" });
+      } else {
+        const updated = await deletePeriodDays(periodLogs, [date]);
+        setPeriodLogs(updated.filter(Boolean));
+        set({ flow_intensity: "none" });
+      }
     } catch (e) {
       setError(e?.message || "Couldn't update this period day. Please try again.");
     } finally {

@@ -41,6 +41,7 @@ export default function LoggedDayDetails({
   journal,
   cycleDay,
   isPeriodDay,
+  isAssumed,
   onTogglePeriod,
   periodSaving,
   periodError,
@@ -75,10 +76,13 @@ export default function LoggedDayDetails({
 
       {!log && !dailyLog ? (
         <p className="mt-3 font-heading text-[15px] italic text-muted-foreground">
-          Nothing logged for this day.
+          {isAssumed
+            ? "Period day assumed from the length of your recent periods."
+            : "Nothing logged for this day."}
         </p>
       ) : (
         <div className="mt-3 border-t border-border">
+          {isAssumed && <Row label="Period">Assumed day</Row>}
           {flow && <Row label="Flow">{FLOW_LABEL[flow] || "—"} flow</Row>}
           {mood && (
             <Row label="Mood">

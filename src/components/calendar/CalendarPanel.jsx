@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Calendar } from "@/components/ui/calendar";
 import CalendarDay from "@/components/calendar/CalendarDay";
 import LoggedDayDetails from "@/components/calendar/LoggedDayDetails";
@@ -8,6 +8,11 @@ import {
   getPositiveOvulationTestDate,
 } from "@/lib/fertility";
 import { addPeriodDays, deletePeriodDays } from "@/lib/periodLogs";
+import {
+  getAssumedPeriodDays,
+  loadPeriodSkips,
+  setPeriodSkip,
+} from "@/lib/assumedPeriodDays";
 
 // yyyy-MM-dd, built from local parts so days never shift by a timezone offset.
 const dayKey = (value) => {
@@ -54,8 +59,32 @@ export default function CalendarPanel({
   // period day, false clears it. The calendar paints these straight away so the
   // colour lands under the thumb instead of after the round trip.
   const [pending, setPending] = useState({});
+  // Days the user cleared from the assumed period days.
+  const [skipped, setSkipped] = useState([]);
+
+  useEffect(() => {
+    let active = true;
+    loadPeriodSkips()
+      .then((days) => active && setSkipped(days))
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const loggedDays = useMemo(() => logs.flatMap(expandLog), [logs]);
+
+  // The days after the latest period start that Pomi assumes are still period
+  // days, from the average length of the user's own periods.
+  const assumedDays = useMemo(
+    () => (showCycle ? getAssumedPeriodDays(logs, skipped) : []),
+    [logs, skipped, showCycle]
+  );
+  const assumedDates = useMemo(
+    () => assumedDays.map(parseDayKey),
+    [assumedDays]
+  );
+  const assumedKeys = useMemo(() => new Set(assumedDays), [assumedDays]);
 
   // The stored period days with the pending changes laid over them.
   const periodDays = useMemo(() => {
@@ -63,11 +92,14 @@ export default function CalendarPanel({
       Object.keys(pending).filter((key) => pending[key] === false)
     );
     const days = loggedDays.filter((day) => !cleared.has(dayKey(day)));
+    assumedDates.forEach((day) => {
+      if (!cleared.has(dayKey(day))) days.push(day);
+    });
     Object.keys(pending).forEach((key) => {
       if (pending[key] === true) days.push(parseDayKey(key));
     });
     return days;
-  }, [loggedDays, pending]);
+  }, [loggedDays, assumedDates, pending]);
 
   // Every day the daily check-in saved something on. Without cycle tracking
   // there is no period to mark, so the day itself carries the pomegranate dot.
@@ -153,14 +185,20 @@ export default function CalendarPanel({
   const togglePeriodDay = async () => {
     if (!selected || saving) return;
     const key = dayKey(selected);
-    const marking = !selectedLog;
+    // A day Pomi assumed is a period day too, so tapping it clears the day.
+    const assumed = assumedKeys.has(key);
+    const marking = !selectedLog && !assumed;
     setSaving(true);
     setError("");
     // Paint the change before the request leaves.
     setPending((current) => ({ ...current, [key]: marking }));
     try {
       if (selectedLog) await deletePeriodDays(logs, [key]);
-      else await addPeriodDays(logs, [key]);
+      else if (assumed) setSkipped(await setPeriodSkip(key, true));
+      else {
+        await addPeriodDays(logs, [key]);
+        if (skipped.includes(key)) setSkipped(await setPeriodSkip(key, false));
+      }
       if (onChanged) await onChanged();
     } catch (e) {
       setError(e?.message || "Couldn't update this day. Please try again.");
@@ -263,7 +301,11 @@ export default function CalendarPanel({
             isPeriodDay={
               selected && pending[dayKey(selected)] !== undefined
                 ? pending[dayKey(selected)]
-                : Boolean(selectedLog)
+                : Boolean(selectedLog) ||
+                  Boolean(selected && assumedKeys.has(dayKey(selected)))
+            }
+            isAssumed={
+              Boolean(selected) && !selectedLog && assumedKeys.has(dayKey(selected))
             }
             onTogglePeriod={showCycle ? togglePeriodDay : undefined}
             periodSaving={saving}
