@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import Pomegranate from "@/components/alm/Pomegranate";
 import { AlmButton } from "@/components/alm/Primitives";
 
-export default function IntroStep({ onStart }) {
+export default function IntroStep() {
+  const navigate = useNavigate();
   const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
@@ -68,7 +70,7 @@ export default function IntroStep({ onStart }) {
               </ul>
 
               <div className="mt-8">
-                <AlmButton onClick={onStart}>Start with Pomi</AlmButton>
+                <AlmButton onClick={() => navigate("/tour")}>Learn more</AlmButton>
               </div>
             </motion.div>
           )}

@@ -10,6 +10,9 @@ export default function PublicFooter() {
       <div className="mx-auto flex max-w-3xl flex-col items-center gap-3 px-6 py-8 text-center text-[11px] uppercase tracking-[0.16em] text-muted-foreground sm:flex-row sm:justify-between sm:text-left">
         <p>© {new Date().getFullYear()} Pomi · Not a medical device</p>
         <nav className="flex items-center gap-6">
+          <Link to="/tour" className="transition-colors hover:text-primary">
+            The tour
+          </Link>
           <Link to="/about" className="transition-colors hover:text-primary">
             Our mission
           </Link>

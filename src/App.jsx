@@ -30,6 +30,7 @@ import InTheNews from '@/pages/InTheNews';
 import LogToday from '@/pages/LogToday';
 import DeleteAccount from '@/pages/DeleteAccount';
 import About from '@/pages/About';
+import Tour from '@/pages/Tour';
 import Contact from '@/pages/Contact';
 import Unsubscribe from '@/pages/Unsubscribe';
 // Add page imports here
@@ -79,6 +80,7 @@ const AuthenticatedApp = () => {
           <Route path="/ThankYou" element={<ThankYou />} />
           <Route path="/" element={<Start />} />
           <Route path="/about" element={<About />} />
+          <Route path="/tour" element={<Tour />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/unsubscribe" element={<Unsubscribe />} />
           <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>

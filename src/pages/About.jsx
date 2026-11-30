@@ -55,26 +55,6 @@ export default function About() {
 
         <section className="mt-8 border border-border bg-card p-6 sm:p-8">
           <h2 className="font-heading text-[19px] text-foreground">
-            What Pomi tracks
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            You choose what you want to track when you sign up, and you can change
-            it at any time from your profile. Menstrual cycle tracking covers
-            period days, flow, predicted fertile windows and symptoms. General
-            wellbeing tracking gives you a daily check-in, a journalling prompt and
-            a place to note how you feel, with or without a cycle. Everything you
-            log stays in one place, so you can look back over time and spot
-            patterns.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            Pomi is not a medical device and does not provide medical advice.
-            Predictions are estimates based on what you log, and they should never
-            replace a conversation with a healthcare professional.
-          </p>
-        </section>
-
-        <section className="mt-8 border border-border bg-card p-6 sm:p-8">
-          <h2 className="font-heading text-[19px] text-foreground">
             The causes we support
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
