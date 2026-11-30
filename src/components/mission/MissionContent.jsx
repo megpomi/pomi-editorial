@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Eyebrow, Rule } from "@/components/alm/Primitives";
+import MissionPillars from "@/components/mission/MissionPillars";
 import { CHARITY_OPTIONS } from "@/lib/charities";
 import { DONATION_SHARE } from "@/lib/donations";
 
@@ -42,6 +43,8 @@ export default function MissionContent() {
           causes via the charities given below, chosen to help women as well as
           those similarly impacted.
         </p>
+
+        <MissionPillars className="mt-6" />
       </section>
 
       <Rule className="my-6" />
