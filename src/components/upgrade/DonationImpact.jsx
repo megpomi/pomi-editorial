@@ -6,7 +6,8 @@ const TIERS = [
   {
     key: "free",
     label: "Free with ads",
-    width: "20%",
+    // Illustrative only: the bars show ad-free generating more, not an exact rate.
+    width: "35%",
     bar: "bg-pomegranate-200",
   },
   {

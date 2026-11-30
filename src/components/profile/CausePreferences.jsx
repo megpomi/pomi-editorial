@@ -19,8 +19,9 @@ export default function CausePreferences({ selected, onChange }) {
         Where my donations go
       </h2>
       <p className="mt-1 text-sm text-slate-500">
-        A fifth of the revenue your activity generates is split equally between
-        the causes you choose here.
+        A proportion of the revenue your activity generates goes into your
+        donation fund, and all of it is split equally between the causes you
+        choose here.
       </p>
 
       <div className="mt-4 space-y-3">

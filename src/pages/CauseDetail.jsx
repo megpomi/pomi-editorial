@@ -127,8 +127,8 @@ export default function CauseDetail() {
         </div>
 
         <p className="mt-8 text-center text-xs text-slate-400">
-          20% of the revenue your Pomi activity generates goes into your donation
-          pot, split equally between the causes you chose.
+          A proportion of the revenue your Pomi activity generates goes into your
+          donation fund, and all of it is donated between the causes you chose.
         </p>
       </main>
     </div>

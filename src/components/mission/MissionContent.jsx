@@ -3,12 +3,9 @@ import { ArrowUpRight } from "lucide-react";
 import { Eyebrow, Rule } from "@/components/alm/Primitives";
 import MissionPillars from "@/components/mission/MissionPillars";
 import { CHARITY_OPTIONS } from "@/lib/charities";
-import { DONATION_SHARE } from "@/lib/donations";
 
 // The mission text, shared by the signed-in Mission page and the public
 // "Our mission" page, so both always say the same thing.
-
-const percent = `${Math.round(DONATION_SHARE * 100)}%`;
 
 const STEPS = [
   {
@@ -16,12 +13,12 @@ const STEPS = [
     body: `Pomi is free with ads, or ad-free with a subscription. Both earn the app revenue — every ad view and every subscription day counts.`,
   },
   {
-    title: `${percent} of that revenue becomes your donation`,
-    body: `We take ${percent} of the revenue your activity generates and put it into your personal donation pot. The rest keeps Pomi running.`,
+    title: "A proportion of that revenue fills your donation fund",
+    body: "A proportion of the revenue your activity generates is added to your personal donation fund. The rest keeps Pomi running.",
   },
   {
-    title: "Your pot is split between your causes",
-    body: "Your pot is divided equally between the causes you chose in your profile. Distributions to our partner organisations are made periodically, and you can change your causes at any time.",
+    title: "Your whole fund is donated to your causes",
+    body: "All of your donation fund is donated, split equally between the causes you chose in your profile. Distributions to our partner organisations are made periodically, and you can change your causes at any time.",
   },
 ];
 

@@ -1,12 +1,10 @@
 import React from "react";
 import { Eyebrow, Rule } from "@/components/alm/Primitives";
 import { CHARITY_OPTIONS } from "@/lib/charities";
-import { DONATION_SHARE } from "@/lib/donations";
 
 // Three of the real causes, shown with the equal split Pomi actually uses.
 const CAUSES = CHARITY_OPTIONS.slice(0, 3);
 const share = `${Math.round(100 / CAUSES.length)}%`;
-const percent = `${Math.round(DONATION_SHARE * 100)}%`;
 
 export default function DonationsMock() {
   return (
@@ -14,7 +12,7 @@ export default function DonationsMock() {
       <Eyebrow>Your pot</Eyebrow>
       <p className="mt-1 font-heading text-[26px] leading-none">$1.84</p>
       <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
-        {percent} of the revenue your activity generated.
+        A proportion of the revenue your activity generated.
       </p>
 
       <Rule className="my-3" />
