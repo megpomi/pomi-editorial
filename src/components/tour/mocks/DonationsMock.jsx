@@ -9,7 +9,9 @@ const share = `${Math.round(100 / CAUSES.length)}%`;
 
 export default function DonationsMock() {
   return (
-    <div>
+    // Fills the frame the way the real screens do: the page's own paper tone,
+    // edge to edge, rather than a white card.
+    <div className="-m-4 bg-background p-4 sm:-m-5 sm:p-5">
       <MockBrand />
       <Eyebrow>Your pot</Eyebrow>
       <p className="mt-1 font-heading text-[26px] leading-none">$1.84</p>
