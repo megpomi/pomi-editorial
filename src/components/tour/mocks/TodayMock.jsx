@@ -1,54 +1,16 @@
 import React from "react";
-import { Eyebrow, Rule } from "@/components/alm/Primitives";
-import MockBrand from "@/components/tour/MockBrand";
 
-const STATS = [
-  ["Flow", "None"],
-  ["Mood", "Good"],
-  ["Sleep", "82"],
-];
-
-const LOGGED = ["Caffeine", "Light exercise", "Plenty of water"];
+// The real Today screen, shown as it appears in the app.
+const todayScreen =
+  "https://base44.app/api/apps/6afc241cb31d2d0419b1358b/files/mp/public/6afc241cb31d2d0419b1358b/cf3caee586a2e0cf939868af70a2675f_pomi-today.png";
 
 export default function TodayMock() {
   return (
-    <div>
-      <MockBrand />
-      <Eyebrow>Monday 30 November</Eyebrow>
-      <p className="mt-1 font-heading text-[21px] leading-tight">
-        <span className="italic text-primary">Day 14</span> · Follicular
-      </p>
-
-      <Rule className="my-3" />
-
-      <dl className="grid grid-cols-3 gap-2">
-        {STATS.map(([label, value]) => (
-          <div key={label}>
-            <dt className="eyebrow text-muted-foreground">{label}</dt>
-            <dd className="mt-1 font-heading text-[15px]">{value}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <Rule className="my-3" />
-
-      <div className="flex flex-wrap gap-1.5">
-        {LOGGED.map((item) => (
-          <span
-            key={item}
-            className="rounded-[3px] border border-primary bg-primary px-2 py-1 text-[11px] text-primary-foreground"
-          >
-            {item}
-          </span>
-        ))}
-      </div>
-
-      <div className="mt-3 rounded-[3px] bg-pomegranate-800 p-3">
-        <p className="eyebrow text-pomegranate-200">Journal prompt</p>
-        <p className="mt-1 font-heading text-[14px] leading-snug text-pomegranate-50">
-          What gave you energy today?
-        </p>
-      </div>
-    </div>
+    <img
+      src={todayScreen}
+      alt="The Pomi Today screen: day of the cycle, phase, next period and fertile window, with the day's log and journal prompt."
+      className="w-full rounded-[2px] border border-border"
+      loading="lazy"
+    />
   );
 }
