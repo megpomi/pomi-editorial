@@ -58,7 +58,7 @@ export default function Tour() {
             lede="Your history, at a glance."
             flip
             points={[
-              "Every day you have logged, laid out by month, with period days marked and predictions set apart.",
+              "Every day you have logged, laid out by month, with period days marked, your fertile window shaded, the expected ovulation day ringed and predictions set apart.",
               "Tap any day to read or correct it, so a missed entry never becomes a wrong prediction.",
               "Cycle length, symptom patterns and period history build up quietly in the background, and you can import past periods from a screenshot.",
             ]}
