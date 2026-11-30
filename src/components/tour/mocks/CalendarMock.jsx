@@ -6,11 +6,14 @@ const calendarScreen =
 
 export default function CalendarMock() {
   return (
-    <img
-      src={calendarScreen}
-      alt="The Pomi Calendar screen: November laid out by month, with period days marked, the fertile window shaded, the expected ovulation day ringed, and a link to log historical periods."
-      className="w-full rounded-[2px] border border-border"
-      loading="lazy"
-    />
+    // Fills the frame edge to edge, the way the donations panel does.
+    <div className="-m-4 sm:-m-5">
+      <img
+        src={calendarScreen}
+        alt="The Pomi Calendar screen: November laid out by month, with period days marked, the fertile window shaded, the expected ovulation day ringed, and a link to log historical periods."
+        className="block w-full"
+        loading="lazy"
+      />
+    </div>
   );
 }

@@ -6,11 +6,14 @@ const todayScreen =
 
 export default function TodayMock() {
   return (
-    <img
-      src={todayScreen}
-      alt="The Pomi Today screen: day of the cycle, phase, next period and fertile window, with the day's log and journal prompt."
-      className="w-full rounded-[2px] border border-border"
-      loading="lazy"
-    />
+    // Fills the frame edge to edge, the way the donations panel does.
+    <div className="-m-4 sm:-m-5">
+      <img
+        src={todayScreen}
+        alt="The Pomi Today screen: day of the cycle, phase, next period and fertile window, with the day's log and journal prompt."
+        className="block w-full"
+        loading="lazy"
+      />
+    </div>
   );
 }

@@ -9,7 +9,7 @@ const newsStory =
 
 export default function NewsMock() {
   return (
-    <div className="overflow-hidden rounded-[2px] border border-border">
+    <div className="-m-4 overflow-hidden sm:-m-5">
       <img
         src={newsTop}
         alt="The Pomi In the News screen: the digest's introduction, then stories from ovarian and cervical cancer research, each labelled with its cause and linking out to its source."
