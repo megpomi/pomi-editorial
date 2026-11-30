@@ -1,9 +1,46 @@
 // Cycle prediction helpers — pure functions shared across components.
 
-export function computeCycleStats(logs) {
-  const sorted = [...logs].sort(
-    (a, b) => new Date(a.start_date) - new Date(b.start_date)
+const DAY_MS = 86400000;
+
+// Two starts closer together than this are one period, not two cycles.
+const PERIOD_GAP = 10;
+
+const dayKey = (date) => {
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${date.getFullYear()}-${month}-${day}`;
+};
+
+// Period days marked with a small gap are still one period. Extending a period
+// can leave a second run beside the first, and the cycle day must keep counting
+// from the day the period began rather than restarting at the added days.
+export function mergePeriodRuns(logs) {
+  const sorted = [...(logs || [])].sort(
+    (a, b) => toLocalDay(a.start_date) - toLocalDay(b.start_date)
   );
+
+  const merged = [];
+  sorted.forEach((log) => {
+    const start = toLocalDay(log.start_date);
+    const end = toLocalDay(log.end_date || log.start_date);
+    const last = merged[merged.length - 1];
+    if (
+      last &&
+      Math.round((start - toLocalDay(last.start_date)) / DAY_MS) <= PERIOD_GAP
+    ) {
+      if (end > toLocalDay(last.end_date || last.start_date)) {
+        last.end_date = dayKey(end);
+      }
+      return;
+    }
+    merged.push({ ...log });
+  });
+
+  return merged;
+}
+
+export function computeCycleStats(logs) {
+  const sorted = mergePeriodRuns(logs);
 
   const cycleLengths = [];
   for (let i = 1; i < sorted.length; i++) {
@@ -103,7 +140,7 @@ export function groupBleedingDays(dates) {
 // Cycle day for a date: days since the most recent period start on or before it.
 export function getCycleDay(logs, date) {
   const day = toLocalDay(date);
-  const starts = (logs || [])
+  const starts = mergePeriodRuns(logs)
     .map((l) => toLocalDay(l.start_date))
     .filter((d) => d <= day)
     .sort((a, b) => b - a);

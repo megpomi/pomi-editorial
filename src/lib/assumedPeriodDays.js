@@ -16,28 +16,14 @@ const parseDayKey = (value) => {
 const daysBetween = (from, to) =>
   Math.round((parseDayKey(to) - parseDayKey(from)) / DAY);
 
-// Two starts closer together than this belong to one period, the same boundary
-// the cycle averages use.
-const CYCLE_GAP = 10;
-
 // yyyy-MM-dd keys of the days assumed to be period days right now.
 export function getAssumedPeriodDays(logs, skipped = [], today = new Date()) {
   if (!logs?.length) return [];
 
+  // Runs that belong to one period are already joined, so the newest one opens
+  // the period whose days are assumed here.
   const { sorted } = computeCycleStats(logs);
-
-  // The run that opened the current period. Extending a period can leave a
-  // second run beside it, so the assumed days follow the first of those runs
-  // rather than jumping to the newest one — the days already assumed stay.
-  let opening = sorted[sorted.length - 1];
-  for (let i = sorted.length - 2; i >= 0; i -= 1) {
-    const gap = daysBetween(
-      toDayKey(sorted[i].start_date),
-      toDayKey(opening.start_date)
-    );
-    if (gap > CYCLE_GAP) break;
-    opening = sorted[i];
-  }
+  const opening = sorted[sorted.length - 1];
 
   // The average comes from the periods already behind the user: the period
   // running now is still being marked, so counting it would shorten it.
