@@ -1,5 +1,6 @@
 import React from "react";
 import { Eyebrow, Rule } from "@/components/alm/Primitives";
+import MockBrand from "@/components/tour/MockBrand";
 
 const STATS = [
   ["Flow", "None"],
@@ -12,6 +13,7 @@ const LOGGED = ["Caffeine", "Light exercise", "Plenty of water"];
 export default function TodayMock() {
   return (
     <div>
+      <MockBrand />
       <Eyebrow>Monday 30 November</Eyebrow>
       <p className="mt-1 font-heading text-[21px] leading-tight">
         <span className="italic text-primary">Day 14</span> · Follicular
@@ -47,10 +49,6 @@ export default function TodayMock() {
           What gave you energy today?
         </p>
       </div>
-
-      <p className="mt-3 text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground">
-        Pot so far · $0.42
-      </p>
     </div>
   );
 }

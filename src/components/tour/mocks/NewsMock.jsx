@@ -1,5 +1,6 @@
 import React from "react";
 import { Eyebrow, Rule } from "@/components/alm/Primitives";
+import MockBrand from "@/components/tour/MockBrand";
 
 // Illustrative headlines only: the real digest is written daily for the causes
 // each reader follows.
@@ -24,6 +25,7 @@ const STORIES = [
 export default function NewsMock() {
   return (
     <div>
+      <MockBrand />
       <Eyebrow>Your digest</Eyebrow>
       <p className="mt-1 font-heading text-[18px] leading-tight">
         Three stories, from your causes

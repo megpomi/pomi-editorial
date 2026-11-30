@@ -1,7 +1,7 @@
 import React from "react";
 
 // A screen of Pomi, set inside a thin rule the way an almanac sets a plate
-// inside its frame. The label says it is a drawing, not a live session.
+// inside its frame. The label names the screen, not a live session.
 export default function TourFrame({ label, children }) {
   return (
     <figure className="border border-border bg-card">

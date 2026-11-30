@@ -11,7 +11,8 @@ import DonationsMock from "@/components/tour/mocks/DonationsMock";
 import { Eyebrow, Rule } from "@/components/alm/Primitives";
 
 // What Pomi looks like from the inside, for people who have not signed up yet.
-// The plates are drawn, not captured, so nothing here shows a real person's log.
+// The plates are rebuilt in the app's own style, so nothing here shows a real
+// person's log.
 export default function Tour() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -26,8 +27,8 @@ export default function Tour() {
           <p className="mt-4 max-w-lg text-[14.5px] leading-relaxed text-muted-foreground">
             Four screens do most of the work: today, your calendar, a daily news
             digest and your donations. Here is what each one holds and what it is
-            for, so you can see the app before you make an account. The plates
-            below are drawings of each screen, filled with example entries.
+            for, so you can see the app before you make an account. Each screen
+            below is shown with example entries.
           </p>
         </section>
 
@@ -41,10 +42,10 @@ export default function Tour() {
             points={[
               "Opens on today's date with your cycle day and phase if you track a cycle, plus the estimated fertile window.",
               "One tap to log flow, mood, sleep, symptoms and the lifestyle boxes you care about, or to write a line in the journal.",
-              "Your donation pot sits at the foot of the page, so you can see the day add up.",
+              "The causes your donations support close the page, so you can see where the day goes.",
             ]}
           >
-            <TourFrame label="Drawing · Today">
+            <TourFrame label="Today">
               <TodayMock />
             </TourFrame>
           </TourSection>
@@ -62,7 +63,7 @@ export default function Tour() {
               "Cycle length, symptom patterns and period history build up quietly in the background, and you can import past periods from a screenshot.",
             ]}
           >
-            <TourFrame label="Drawing · Calendar">
+            <TourFrame label="Calendar">
               <CalendarMock />
             </TourFrame>
           </TourSection>
@@ -79,7 +80,7 @@ export default function Tour() {
               "Written by Pomi, so it stays inside the app instead of sending you to an endless feed.",
             ]}
           >
-            <TourFrame label="Drawing · In the News">
+            <TourFrame label="In the News">
               <NewsMock />
             </TourFrame>
           </TourSection>
@@ -97,7 +98,7 @@ export default function Tour() {
               "Pomi shows the charities behind each cause, so you can read their work yourself.",
             ]}
           >
-            <TourFrame label="Drawing · Your donations">
+            <TourFrame label="Your donations">
               <DonationsMock />
             </TourFrame>
           </TourSection>

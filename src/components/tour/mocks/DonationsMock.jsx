@@ -1,5 +1,6 @@
 import React from "react";
 import { Eyebrow, Rule } from "@/components/alm/Primitives";
+import MockBrand from "@/components/tour/MockBrand";
 import { CHARITY_OPTIONS } from "@/lib/charities";
 
 // Three of the real causes, shown with the equal split Pomi actually uses.
@@ -9,6 +10,7 @@ const share = `${Math.round(100 / CAUSES.length)}%`;
 export default function DonationsMock() {
   return (
     <div>
+      <MockBrand />
       <Eyebrow>Your pot</Eyebrow>
       <p className="mt-1 font-heading text-[26px] leading-none">$1.84</p>
       <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">

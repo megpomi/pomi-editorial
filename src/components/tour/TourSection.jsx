@@ -1,7 +1,7 @@
 import React from "react";
 import { Eyebrow } from "@/components/alm/Primitives";
 
-// One stop of the tour: what the screen is for, beside a drawing of it.
+// One stop of the tour: what the screen is for, beside a picture of it.
 export default function TourSection({
   number,
   title,

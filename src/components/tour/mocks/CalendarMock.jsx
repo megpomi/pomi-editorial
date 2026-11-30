@@ -1,5 +1,6 @@
 import React from "react";
 import { Eyebrow, Rule } from "@/components/alm/Primitives";
+import MockBrand from "@/components/tour/MockBrand";
 
 const WEEKDAYS = ["M", "T", "W", "T", "F", "S", "S"];
 const LOGGED = [3, 4, 5, 6, 7];
@@ -14,6 +15,7 @@ export default function CalendarMock() {
 
   return (
     <div>
+      <MockBrand />
       <Eyebrow>November 2026</Eyebrow>
       <p className="mt-1 font-heading text-[18px] leading-tight">
         Your month
