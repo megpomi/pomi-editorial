@@ -21,6 +21,12 @@ export default function PublicHeader() {
         </Link>
         <nav className="flex items-center gap-3 text-[13px] sm:gap-6">
           <Link
+            to="/tour"
+            className="hidden text-muted-foreground transition-colors hover:text-primary sm:block"
+          >
+            The tour
+          </Link>
+          <Link
             to="/about"
             className="hidden text-muted-foreground transition-colors hover:text-primary sm:block"
           >
