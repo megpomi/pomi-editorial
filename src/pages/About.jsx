@@ -27,8 +27,9 @@ export default function About() {
               If you're ready then start with Pomi.
             </h2>
             <p className="mx-auto mt-3 max-w-sm text-[13.5px] leading-relaxed text-muted-foreground">
-              Three short questions, then your dashboard. Free with ads, or ad-free
-              with a subscription, and no card needed to begin.
+              Answer two short questions and sign up to see your personal
+              dashboard. Free with ads, or ad-free with a subscription, and no card
+              needed to begin.
             </p>
             <Link
               to="/?start=questionnaire"
