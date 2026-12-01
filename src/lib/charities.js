@@ -216,6 +216,12 @@ export const CHARITY_OPTIONS = [
           "Provides safe accommodation and specialist support for women and children escaping domestic abuse, and runs the National Domestic Abuse Helpline.",
       },
       {
+        name: "Women's Aid",
+        website: "https://www.womensaid.org.uk",
+        blurb:
+          "The UK's national charity working to end domestic abuse against women and children, running a live chat support service and campaigning for survivors' rights.",
+      },
+      {
         name: "Rape Crisis England & Wales",
         website: "https://rapecrisis.org.uk",
         blurb:
